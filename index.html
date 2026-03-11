@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Ceramics — @serenacreando</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #F0E9DF;
+  --bg2:     #E8E0D4;
+  --card:    #FAF6F0;
+  --ink:     #1A1208;
+  --ink2:    #3A2818;
+  --mid:     #4A3728;
+  --lo:      #7A6858;
+  --terra:   #B85535;
+  --terra2:  #D4845E;
+  --warm:    #E8D5BC;
+  --border:  rgba(26,18,8,0.12);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--terra); border-radius: 2px; }
+
+/* ── PROGRESS BAR ── */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: var(--terra); width: 0%; z-index: 1000;
+  transition: width 0.1s linear;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 2px; left: 0; right: 0; z-index: 500;
+  padding: 18px 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(240,233,223,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 15px; color: var(--ink);
+  letter-spacing: 0.06em;
+}
+.nav-links {
+  display: flex; gap: 32px; list-style: none;
+}
+.nav-links a {
+  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--lo); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--terra); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 56px 80px;
+  position: relative; overflow: hidden;
+  background: var(--bg);
+}
+
+.hero-bg-blobs {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.blob {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); opacity: 0.35;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.blob-1 { width: 600px; height: 600px; background: #C87A5A; top: -150px; right: -100px; animation-delay: 0s; }
+.blob-2 { width: 400px; height: 400px; background: #D4B896; bottom: -100px; left: 5%; animation-delay: -4s; }
+.blob-3 { width: 300px; height: 300px; background: #8FA882; top: 20%; left: -80px; animation-delay: -8s; }
+
+@keyframes drift {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(30px, 20px) scale(1.08); }
+}
+
+.hero-inner {
+  position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; width: 100%;
+}
+.hero-eyebrow {
+  font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--terra); display: flex; align-items: center; gap: 12px;
+  margin-bottom: 36px;
+}
+.hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--terra); }
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(64px, 10vw, 140px);
+  font-weight: 900; line-height: 0.88;
+  letter-spacing: -0.03em; margin-bottom: 48px;
+}
+.hero-title .line2 {
+  display: block;
+  padding-left: clamp(40px, 8vw, 140px);
+  font-style: italic; color: var(--terra);
+}
+.hero-title .line3 {
+  display: block;
+  padding-left: clamp(20px, 4vw, 70px);
+}
+
+.hero-bottom {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 40px;
+}
+.hero-desc {
+  max-width: 440px; font-size: 15px; color: var(--mid);
+  line-height: 1.9; border-left: 2px solid rgba(184,85,53,0.3);
+  padding-left: 20px;
+}
+.hero-scroll {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--lo);
+}
+.scroll-line {
+  width: 1px; height: 50px; background: var(--terra); opacity: 0.5;
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 0.5; }
+  50% { transform: scaleY(0.5); opacity: 1; }
+}
+
+/* ── SECTION SYSTEM ── */
+.section {
+  padding: 100px 56px;
+  position: relative;
+}
+.section-inner { max-width: 1100px; margin: 0 auto; }
+
+.sec-tag {
+  font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--terra); display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.sec-tag::before { content: ''; width: 20px; height: 1px; background: var(--terra); }
+
+.sec-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400; line-height: 1.05;
+  margin-bottom: 20px;
+}
+.sec-h2 em { font-style: italic; color: var(--terra); }
+.sec-rule { width: 40px; height: 2px; background: var(--terra); margin-bottom: 32px; }
+.sec-lead {
+  font-size: 17px; color: var(--mid); line-height: 1.85;
+  max-width: 640px; margin-bottom: 56px;
+}
+
+/* ── CHAPTER DIVIDER ── */
+.chapter-divider {
+  background: var(--ink); color: var(--bg);
+  padding: 80px 56px;
+  display: flex; align-items: center; gap: 40px;
+}
+.ch-num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(80px, 12vw, 160px); font-weight: 900;
+  color: var(--terra); line-height: 1; flex-shrink: 0;
+  opacity: 0.6;
+}
+.ch-content { max-width: 600px; }
+.ch-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 4vw, 48px); font-weight: 400;
+  color: var(--bg); margin-bottom: 12px; line-height: 1.1;
+}
+.ch-title em { font-style: italic; color: var(--terra2); }
+.ch-sub { font-size: 14px; color: rgba(240,233,223,0.55); line-height: 1.8; }
+
+/* ── FEATURE GRID ── */
+.feat-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  margin: 56px 0;
+}
+.feat-card {
+  background: var(--card); padding: 36px 32px;
+  border: 1px solid var(--border);
+  transition: transform 0.25s, box-shadow 0.25s;
+  cursor: default;
+}
+.feat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,18,8,0.08); }
+.feat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px; font-weight: 900; color: var(--terra); opacity: 0.2;
+  line-height: 1; margin-bottom: 16px;
+}
+.feat-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 400; margin-bottom: 12px; color: var(--ink);
+}
+.feat-card p { font-size: 13px; color: var(--mid); line-height: 1.85; }
+
+/* ── CLAY TYPES CARDS ── */
+.clay-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  margin: 48px 0;
+}
+.clay-card {
+  border: 1px solid var(--border); border-radius: 2px;
+  overflow: hidden; background: var(--card);
+  transition: transform 0.25s;
+}
+.clay-card:hover { transform: translateY(-3px); }
+.clay-header {
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+}
+.clay-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 400; color: var(--ink);
+}
+.clay-temp {
+  font-size: 11px; letter-spacing: 0.1em; color: var(--card);
+  background: var(--terra); padding: 5px 12px; border-radius: 1px;
+  white-space: nowrap; flex-shrink: 0; margin-top: 4px;
+}
+.clay-body { padding: 24px 32px; }
+.clay-row {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid rgba(26,18,8,0.06);
+  font-size: 13px;
+}
+.clay-row:last-child { border-bottom: none; }
+.clay-label {
+  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--terra); width: 100px; flex-shrink: 0; padding-top: 1px;
+}
+.clay-val { color: var(--ink2); line-height: 1.6; }
+.clay-best {
+  margin-top: 16px; padding: 12px 16px;
+  background: rgba(184,85,53,0.07); border-left: 2px solid var(--terra);
+  font-size: 12px; color: var(--mid); font-style: italic;
+}
+
+/* ── TEMP TABLE ── */
+.temp-table-wrap { margin: 48px 0; overflow-x: auto; }
+table {
+  width: 100%; border-collapse: collapse; font-size: 13px;
+}
+thead tr {
+  background: var(--ink); color: var(--bg);
+}
+thead th {
+  padding: 14px 20px; text-align: left;
+  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+  font-weight: 400;
+}
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.18s;
+}
+tbody tr:hover { background: rgba(184,85,53,0.04); }
+tbody td {
+  padding: 14px 20px; color: var(--ink2);
+}
+tbody td:first-child { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--ink); }
+
+/* ── PROCESS TIMELINE ── */
+.timeline { position: relative; margin: 56px 0; }
+.timeline::before {
+  content: ''; position: absolute; left: 28px; top: 0; bottom: 0;
+  width: 1px; background: var(--border);
+}
+.tl-item {
+  display: flex; gap: 32px; margin-bottom: 40px;
+  position: relative;
+}
+.tl-dot {
+  width: 56px; height: 56px; flex-shrink: 0;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-size: 18px; color: var(--terra);
+  position: relative; z-index: 2; transition: background 0.25s, border-color 0.25s;
+}
+.tl-item:hover .tl-dot { background: var(--terra); color: var(--bg); border-color: var(--terra); }
+.tl-content { padding-top: 10px; flex: 1; }
+.tl-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 400; color: var(--ink); margin-bottom: 8px;
+}
+.tl-content p { font-size: 13px; color: var(--mid); line-height: 1.85; }
+.tl-tag {
+  display: inline-block; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--terra); border: 1px solid rgba(184,85,53,0.25);
+  padding: 3px 10px; margin-bottom: 10px;
+}
+.tl-optional .tl-dot { opacity: 0.5; }
+.tl-optional .tl-content h3 { color: var(--lo); }
+
+/* ── GLAZE SECTION ── */
+.glaze-split {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 48px 0;
+}
+.glaze-panel {
+  background: var(--card); padding: 40px 36px;
+  border: 1px solid var(--border);
+}
+.glaze-panel.dark {
+  background: var(--ink); color: var(--bg);
+}
+.glaze-panel h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 400; margin-bottom: 8px; color: var(--ink);
+}
+.glaze-panel.dark h3 { color: var(--bg); }
+.glaze-panel .gp-sub {
+  font-size: 12px; color: var(--lo); margin-bottom: 28px; font-style: italic;
+}
+.glaze-panel.dark .gp-sub { color: rgba(240,233,223,0.45); }
+.gp-list { list-style: none; }
+.gp-list li {
+  padding: 10px 0; border-bottom: 1px solid rgba(26,18,8,0.08);
+  font-size: 13px; color: var(--mid); line-height: 1.7;
+  display: flex; gap: 10px;
+}
+.glaze-panel.dark .gp-list li {
+  color: rgba(240,233,223,0.6); border-bottom-color: rgba(240,233,223,0.08);
+}
+.gp-list li::before { content: '→'; color: var(--terra); flex-shrink: 0; }
+.gp-list li:last-child { border-bottom: none; }
+.gp-badge {
+  display: inline-flex; gap: 8px; flex-wrap: wrap; margin-top: 20px;
+}
+.badge {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 5px 12px; background: rgba(184,85,53,0.1);
+  border: 1px solid rgba(184,85,53,0.2); color: var(--terra); border-radius: 1px;
+}
+.glaze-panel.dark .badge {
+  background: rgba(240,233,223,0.08); border-color: rgba(240,233,223,0.15); color: rgba(240,233,223,0.6);
+}
+
+/* ── LUSTER SPECIAL ── */
+.luster-section {
+  background: var(--ink2); padding: 100px 56px; position: relative; overflow: hidden;
+}
+.luster-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 60% at 80% 30%, rgba(200,160,80,0.12) 0%, transparent 65%),
+              radial-gradient(ellipse 40% 50% at 10% 80%, rgba(184,85,53,0.1) 0%, transparent 55%);
+}
+.luster-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 2; }
+.luster-inner .sec-tag { color: var(--terra2); }
+.luster-inner .sec-tag::before { background: var(--terra2); }
+.luster-inner .sec-h2 { color: var(--bg); }
+.luster-inner .sec-lead { color: rgba(240,233,223,0.55); }
+.luster-inner .sec-rule { background: var(--terra2); }
+
+.luster-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 48px 0;
+}
+.luster-swatch {
+  aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: transform 0.25s; cursor: default; font-weight: 400;
+}
+.luster-swatch:hover { transform: scale(1.1); }
+.lus-gold   { background: linear-gradient(135deg, #D4A840, #F0C860, #B88820); color: #3A2808; }
+.lus-silver { background: linear-gradient(135deg, #A0A8B0, #D0D8E0, #808898); color: #1A2030; }
+.lus-plat   { background: linear-gradient(135deg, #C0C8D0, #E8EEF2, #9098A8); color: #1A2030; }
+.lus-pearl  { background: linear-gradient(135deg, #E8DDD0, #F5EEE8, #C8B8A8, #E0D5C8); color: #3A2818; }
+.lus-copper { background: linear-gradient(135deg, #B86030, #D88050, #904820); color: #FAF0E8; }
+
+.luster-info-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px;
+}
+.luster-info-card {
+  background: rgba(240,233,223,0.05); border: 1px solid rgba(240,233,223,0.1);
+  padding: 28px; border-radius: 2px;
+}
+.luster-info-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; color: var(--bg); margin-bottom: 12px; font-weight: 400;
+}
+.luster-info-card ul { list-style: none; }
+.luster-info-card li {
+  font-size: 13px; color: rgba(240,233,223,0.55);
+  padding: 7px 0; border-bottom: 1px solid rgba(240,233,223,0.07);
+  display: flex; gap: 10px; line-height: 1.6;
+}
+.luster-info-card li:last-child { border-bottom: none; }
+.luster-info-card li::before { content: '—'; color: var(--terra2); flex-shrink: 0; }
+
+/* ── TIPS SECTION ── */
+.tips-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 48px 0;
+}
+.tip-card {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 32px 28px; position: relative; overflow: hidden;
+  transition: transform 0.25s;
+}
+.tip-card:hover { transform: translateY(-4px); }
+.tip-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--terra);
+}
+.tip-icon {
+  font-size: 28px; margin-bottom: 16px; display: block;
+}
+.tip-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 400; color: var(--ink); margin-bottom: 10px;
+}
+.tip-card p { font-size: 13px; color: var(--mid); line-height: 1.85; }
+.tip-card.critical { border-color: rgba(184,85,53,0.3); }
+.tip-card.critical::before { background: #D44; height: 3px; }
+
+/* ── WARNING BOX ── */
+.warning-box {
+  background: rgba(200,50,30,0.06); border: 1px solid rgba(200,50,30,0.2);
+  border-left: 3px solid #C43230; padding: 20px 24px; margin: 28px 0;
+  border-radius: 1px;
+}
+.warning-box strong { color: #C43230; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+.warning-box p { font-size: 13px; color: var(--mid); line-height: 1.75; }
+
+/* ── INFO BOX ── */
+.info-box {
+  background: rgba(184,85,53,0.06); border: 1px solid rgba(184,85,53,0.2);
+  border-left: 3px solid var(--terra); padding: 20px 24px; margin: 28px 0;
+}
+.info-box strong { color: var(--terra); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+.info-box p { font-size: 13px; color: var(--mid); line-height: 1.75; }
+
+/* ── GLOSSARY ── */
+.gloss-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 40px;
+}
+.gloss-item {
+  background: var(--card); border: 1px solid var(--border); padding: 18px 22px;
+  transition: border-color 0.2s;
+}
+.gloss-item:hover { border-color: var(--terra); }
+.gloss-item dt {
+  font-family: 'Playfair Display', serif; font-size: 17px; color: var(--terra);
+  margin-bottom: 6px; font-weight: 400;
+}
+.gloss-item dd { font-size: 13px; color: var(--mid); line-height: 1.7; }
+
+/* ── CLOSING ── */
+.closing {
+  background: var(--ink); padding: 120px 56px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.closing-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 55% 55% at 50% 50%, rgba(184,85,53,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.closing-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+.closing h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 64px); font-weight: 400; color: var(--bg);
+  margin-bottom: 24px; line-height: 1.1;
+}
+.closing h2 em { font-style: italic; color: var(--terra2); }
+.closing p { font-size: 16px; color: rgba(240,233,223,0.5); line-height: 1.9; margin-bottom: 40px; }
+.closing-brand {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 14px; color: rgba(240,233,223,0.25); letter-spacing: 0.08em;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 32px 56px; background: var(--ink);
+  border-top: 1px solid rgba(240,233,223,0.06);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.f-brand { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--terra2); }
+.f-note { font-size: 10px; letter-spacing: 0.12em; color: rgba(240,233,223,0.2); }
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero, .section, .chapter-divider, .luster-section, .closing, footer { padding-left: 24px; padding-right: 24px; }
+  .feat-grid, .clay-grid, .glaze-split, .luster-info-grid, .tips-grid, .gloss-grid { grid-template-columns: 1fr; }
+  .luster-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero-bottom { flex-direction: column; gap: 28px; }
+  .chapter-divider { flex-direction: column; gap: 16px; }
+  .ch-num { font-size: 72px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <div class="nav-logo">@serenacreando</div>
+  <ul class="nav-links">
+    <li><a href="#air-to-ceramic">From Air-Dry</a></li>
+    <li><a href="#clay-types">Clay Types</a></li>
+    <li><a href="#glazes">Glazes</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#tips">Tips</a></li>
+  </ul>
+</nav>
+
+<!-- ════════ HERO ════════ -->
+<section class="hero">
+  <div class="hero-bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Basic Ceramics · Complete Guide</div>
+    <h1 class="hero-title">
+      Introduction
+      <span class="line2">to</span>
+      <span class="line3">Ceramics</span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        Everything you need to know to transition from air-dry clay to the real thing — drying, firing, glazing, lustres, and the complete process from raw clay to finished piece.
+      </p>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        Scroll
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FROM AIR-DRY ════════ -->
+<section class="section" id="air-to-ceramic">
+  <div class="section-inner">
+    <div class="sec-tag reveal">Your head start</div>
+    <h2 class="sec-h2 reveal">From air-dry clay<br>to <em>real ceramics</em></h2>
+    <div class="sec-rule reveal"></div>
+    <p class="sec-lead reveal">You already have the skills. The modeling techniques — pinching, coiling, slabs, hollowing — are identical. What changes is the finish, the permanence, and the possibilities.</p>
+
+    <div class="feat-grid">
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-num">01</div>
+        <h3>Same hands, same techniques</h3>
+        <p>Pinching, coiling, slab-building, hollowing — every technique you've practiced with air-dry clay transfers directly to kiln-fired ceramics. Your muscle memory is already there.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-num">02</div>
+        <h3>A whole new world of finish</h3>
+        <p>Kiln firing unlocks glazes, underglazes, lustres, crystallizations, and surface effects that are physically impossible with air-dry clay. Colors shift, deepen, and surprise you in the kiln.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-num">03</div>
+        <h3>True permanence</h3>
+        <p>Kiln-fired ceramics are waterproof, food-safe (with the right glaze), dishwasher-resistant, and can last thousands of years. This is the same process as ancient artifacts in museums.</p>
+      </div>
+    </div>
+
+    <div class="info-box reveal">
+      <strong>Did you know?</strong>
+      <p>The oldest known fired ceramics are over 20,000 years old — found in China. The fundamental chemistry of turning clay into ceramic hasn't changed: heat drives out water, triggers chemical changes, and creates a material harder than stone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ DRYING ════════ -->
+<div class="chapter-divider reveal" id="drying">
+  <div class="ch-num">1</div>
+  <div class="ch-content">
+    <h2 class="ch-title">The <em>Drying Process</em></h2>
+    <p class="ch-sub">Before the kiln, everything depends on patience. Rushing drying is the most common — and most devastating — beginner mistake.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="feat-grid">
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-num" style="font-size:32px;">3–7<span style="font-size:16px;"> days</span></div>
+        <h3>Thin pieces</h3>
+        <p>Cups, small bowls, flat forms. The thinner and more even the walls, the faster and safer the drying. Dry in a cool spot, no direct sunlight or airflow.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-num" style="font-size:32px;">2–4<span style="font-size:16px;"> weeks</span></div>
+        <h3>Thick sculptures</h3>
+        <p>Solid or thick pieces need much longer. Always hollow them out as much as possible — thick walls trap moisture and steam-explosion risk is real.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-num" style="font-size:32px;">✓</div>
+        <h3>How to check readiness</h3>
+        <p>The piece should feel room temperature, not cool to the touch. Color should be completely uniform — darker patches mean hidden moisture. When in doubt, wait more.</p>
+      </div>
+    </div>
+
+    <div class="warning-box reveal">
+      <strong>⚠ Critical: Damp pieces explode in the kiln</strong>
+      <p>When a piece enters the kiln with residual moisture, the water turns to steam at 100°C — long before the clay can release it safely. The steam has nowhere to go. The piece shatters, and can damage other pieces in the kiln around it. Even pieces that look and feel dry can retain internal moisture in thick sections. Always wait longer than you think you need to.</p>
+    </div>
+
+    <div class="info-box reveal">
+      <strong>Pro tip: Slow drying = stronger pieces</strong>
+      <p>Cover your piece loosely with plastic for the first 2–3 days. This slows moisture evaporation and ensures the whole piece dries at the same rate, reducing stress cracks — especially at joins and thick-to-thin transitions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CLAY TYPES ════════ -->
+<div class="chapter-divider reveal" id="clay-types">
+  <div class="ch-num">2</div>
+  <div class="ch-content">
+    <h2 class="ch-title"><em>Types</em> of Ceramic Clay</h2>
+    <p class="ch-sub">Unlike air-dry clay, ceramic clays are defined by firing temperature. That single difference changes everything about the final piece.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="clay-grid">
+      <div class="clay-card reveal reveal-delay-1">
+        <div class="clay-header">
+          <h3>Terracotta</h3>
+          <span class="clay-temp">950–1050°C</span>
+        </div>
+        <div class="clay-body">
+          <div class="clay-row"><span class="clay-label">Color</span><span class="clay-val">Warm reddish-brown — from iron oxide in the clay</span></div>
+          <div class="clay-row"><span class="clay-label">Texture</span><span class="clay-val">Very porous, earthy, rough</span></div>
+          <div class="clay-row"><span class="clay-label">Best for</span><span class="clay-val">Flowerpots, sculptures, outdoor decorative pieces</span></div>
+          <div class="clay-row"><span class="clay-label">Pro</span><span class="clay-val">Most affordable, very forgiving for beginners</span></div>
+          <div class="clay-row"><span class="clay-label">Con</span><span class="clay-val">Needs glaze to hold liquids; weathers outdoors</span></div>
+          <div class="clay-best">✦ The oldest ceramic clay in human history — used for over 10,000 years</div>
+        </div>
+      </div>
+
+      <div class="clay-card reveal reveal-delay-2">
+        <div class="clay-header">
+          <h3>Earthenware</h3>
+          <span class="clay-temp">1000–1050°C</span>
+        </div>
+        <div class="clay-body">
+          <div class="clay-row"><span class="clay-label">Color</span><span class="clay-val">White or cream, soft matte finish</span></div>
+          <div class="clay-row"><span class="clay-label">Texture</span><span class="clay-val">Porous but smooth, takes glazes beautifully</span></div>
+          <div class="clay-row"><span class="clay-label">Best for</span><span class="clay-val">Decorative tableware, tiles, mugs, plates</span></div>
+          <div class="clay-row"><span class="clay-label">Pro</span><span class="clay-val">Perfect for beginners; affordable, forgiving</span></div>
+          <div class="clay-row"><span class="clay-label">Con</span><span class="clay-val">Less durable than stoneware; needs glaze for waterproofing</span></div>
+          <div class="clay-best">✦ The go-to recommendation for students starting with kiln ceramics</div>
+        </div>
+      </div>
+
+      <div class="clay-card reveal reveal-delay-3">
+        <div class="clay-header">
+          <h3>Stoneware</h3>
+          <span class="clay-temp">1200–1280°C</span>
+        </div>
+        <div class="clay-body">
+          <div class="clay-row"><span class="clay-label">Color</span><span class="clay-val">White, grey, beige — varies by clay body</span></div>
+          <div class="clay-row"><span class="clay-label">Texture</span><span class="clay-val">Dense, vitrified, non-porous after firing</span></div>
+          <div class="clay-row"><span class="clay-label">Best for</span><span class="clay-val">Functional tableware, everyday use, kitchenware</span></div>
+          <div class="clay-row"><span class="clay-label">Pro</span><span class="clay-val">Extremely durable, thermal shock resistant, food-safe</span></div>
+          <div class="clay-row"><span class="clay-label">Con</span><span class="clay-val">Higher firing cost; needs a high-temp kiln</span></div>
+          <div class="clay-best">✦ The professional's choice — used by most ceramic artists worldwide</div>
+        </div>
+      </div>
+
+      <div class="clay-card reveal reveal-delay-4">
+        <div class="clay-header">
+          <h3>Porcelain</h3>
+          <span class="clay-temp">1250–1400°C</span>
+        </div>
+        <div class="clay-body">
+          <div class="clay-row"><span class="clay-label">Color</span><span class="clay-val">Pure white, translucent when very thin</span></div>
+          <div class="clay-row"><span class="clay-label">Texture</span><span class="clay-val">Silky smooth, glass-like surface after firing</span></div>
+          <div class="clay-row"><span class="clay-label">Best for</span><span class="clay-val">Fine tableware, jewelry, delicate decorative work</span></div>
+          <div class="clay-row"><span class="clay-label">Pro</span><span class="clay-val">Exceptional beauty; maximum hardness once fired</span></div>
+          <div class="clay-row"><span class="clay-label">Con</span><span class="clay-val">Very difficult to work — cracks, warps, unforgiving</span></div>
+          <div class="clay-best">✦ Not recommended for beginners — come back to this after mastering earthenware</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="temp-table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Clay Type</th>
+            <th>Bisque Firing</th>
+            <th>Glaze Firing</th>
+            <th>Key Characteristic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Terracotta</td><td>950°C – 1000°C</td><td>950°C – 1050°C</td><td>Very porous, reddish color</td></tr>
+          <tr><td>Earthenware</td><td>980°C – 1000°C</td><td>1000°C – 1050°C</td><td>Porous, white/cream color</td></tr>
+          <tr><td>Stoneware</td><td>960°C – 1000°C</td><td>1200°C – 1280°C</td><td>Dense, vitrified, very resistant</td></tr>
+          <tr><td>Porcelain</td><td>900°C – 1000°C</td><td>1250°C – 1400°C</td><td>Very hard, translucent</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ GLAZES ════════ -->
+<div class="chapter-divider reveal" id="glazes">
+  <div class="ch-num">3</div>
+  <div class="ch-content">
+    <h2 class="ch-title">Glazes &amp; <em>Decoration</em></h2>
+    <p class="ch-sub">Two main systems. One applied before glaze, one applied as glaze. Understanding the difference is everything.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="glaze-split reveal">
+      <div class="glaze-panel">
+        <h3>Underglazes</h3>
+        <p class="gp-sub">Applied before the clear glaze — works like paint</p>
+        <ul class="gp-list">
+          <li>Apply to raw greenware OR bisque-fired pieces</li>
+          <li>Perfect for detailed designs, fine lines, sgraffito technique</li>
+          <li>Apply 2–3 coats, drying between each layer</li>
+          <li>Then seal with a clear glaze on top</li>
+          <li>Colors stay sharp and permanent under the clear coat</li>
+          <li>Wide color range — hundreds of shades available</li>
+        </ul>
+        <div class="gp-badge">
+          <span class="badge">Detailed work</span>
+          <span class="badge">Sgraffito</span>
+          <span class="badge">Layerable</span>
+        </div>
+      </div>
+      <div class="glaze-panel dark">
+        <h3>Glazes</h3>
+        <p class="gp-sub">Create the final vitreous, waterproof surface</p>
+        <ul class="gp-list">
+          <li>Applied to bisque-fired pieces only (never greenware)</li>
+          <li>Melts in the kiln and becomes glass</li>
+          <li>Can be transparent, opaque, shiny, or matte</li>
+          <li>Tendency to "run" — not ideal for fine detail</li>
+          <li>Special effects: crackles, crystallizations, textures</li>
+          <li>NEVER apply to the base of a piece</li>
+        </ul>
+        <div class="gp-badge">
+          <span class="badge">Waterproof</span>
+          <span class="badge">Food-safe</span>
+          <span class="badge">Final layer</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="warning-box reveal">
+      <strong>⚠ The base rule — never skip this</strong>
+      <p>Never apply glaze to the bottom of a piece (the area touching kiln shelves). During the glaze firing, glaze becomes liquid. Any glaze on the base will permanently fuse your piece to the kiln shelf — destroying both the piece and potentially the studio's kiln. Leave at least 1–2cm unglazed at the bottom and wipe any drips with a damp sponge before loading.</p>
+    </div>
+
+    <div class="info-box reveal">
+      <strong>Experiment tip: test tiles are your best friend</strong>
+      <p>Glaze colors change dramatically in the kiln — sometimes unrecognizably. Before using a new glaze on an important piece, always test it on a small tile of the same clay body at the same firing temperature. Keep notes: which glaze, which clay, how many coats, what temperature. This is how every professional ceramicist works.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ BAKING STAGES ════════ -->
+<div class="chapter-divider reveal" id="process">
+  <div class="ch-num">4</div>
+  <div class="ch-content">
+    <h2 class="ch-title">The <em>Complete Process</em></h2>
+    <p class="ch-sub">From raw clay to finished piece — every stage, what's happening inside the kiln, and what you need to know at each step.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <p class="sec-lead reveal">Most students won't have a kiln at home — and that's completely fine. Many ceramic studios rent kiln space by weight or volume. What you need to tell them: the clay type and brand, the maximum firing temperature, and whether you need bisque firing, glaze firing, or both.</p>
+
+    <div class="timeline reveal">
+
+      <div class="tl-item">
+        <div class="tl-dot">1</div>
+        <div class="tl-content">
+          <span class="tl-tag">Foundation</span>
+          <h3>Modeling</h3>
+          <p>Build your piece using the hand-building techniques you already know — pellizco (pinch), planchas (slabs), rollos (coils), vaciado (hollowing). Same process as air-dry clay. Hollow out thick sections to reduce drying time and explosion risk.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">2</div>
+        <div class="tl-content">
+          <span class="tl-tag">Patience required</span>
+          <h3>Drying — 3 days to 4 weeks</h3>
+          <p>Cover loosely with plastic for the first few days. Move to open air once leather-hard. Wait until completely room temperature to the touch, uniform in color, no cool or damp patches anywhere. This stage cannot be rushed.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">3</div>
+        <div class="tl-content">
+          <span class="tl-tag">Optional — can be done here or after bisque</span>
+          <h3>Underglaze application</h3>
+          <p>Apply 2–3 coats of underglaze colors. Let dry between each coat. Can be done on raw greenware (before bisque) OR on bisque pieces (after first firing). For sgraffito, apply and let dry, then scratch your design through the color layer.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">4</div>
+        <div class="tl-content">
+          <span class="tl-tag">First firing</span>
+          <h3>Bisque — 960°C to 1000°C</h3>
+          <p>Raw clay becomes hard ceramic. Water is driven out in stages: physical water evaporates first, then at 343°C chemically-bound water begins releasing, and at 500°C the clay undergoes irreversible quartz inversion — transforming permanently from clay into ceramic. Result: porous but hard, perfect for absorbing glazes. Pieces can touch each other in this firing.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">5</div>
+        <div class="tl-content">
+          <span class="tl-tag">Decoration</span>
+          <h3>Glaze application</h3>
+          <p>Apply glaze to the clean bisque piece. Wipe all dust and grease first — a dirty surface prevents glaze adhesion. Clean the base thoroughly. Apply by dipping, brushing, or spraying. Leave the bottom 1–2cm bare.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">6</div>
+        <div class="tl-content">
+          <span class="tl-tag">Second firing</span>
+          <h3>Glaze firing — 1000°C to 1280°C</h3>
+          <p>The glaze melts and vitrifies into glass. Colors reach their final tone (often different from how they looked before). The piece becomes waterproof and sealed. Critical: pieces cannot touch each other — the liquid glaze would fuse them together permanently.</p>
+        </div>
+      </div>
+
+      <div class="tl-item tl-optional">
+        <div class="tl-dot">7</div>
+        <div class="tl-content">
+          <span class="tl-tag">Optional</span>
+          <h3>Luster application</h3>
+          <p>Applied over already-fired glaze for gold, silver, pearl, copper, or bronze metallic effects. Use nitrile gloves and a mask — lusters contain toxic compounds. Apply in a ventilated area with a fine brush. Extremely thin layer.</p>
+        </div>
+      </div>
+
+      <div class="tl-item tl-optional">
+        <div class="tl-dot">8</div>
+        <div class="tl-content">
+          <span class="tl-tag">Optional</span>
+          <h3>Third firing — 700°C to 800°C</h3>
+          <p>Lower temperature than previous firings. Burns off the luster's carrier medium and fuses the metallic particles to the glaze surface. Approx. 4 hours. The kiln must be clean and well-ventilated.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ LUSTRES ════════ -->
+<div class="luster-section" id="lustres">
+  <div class="luster-glow"></div>
+  <div class="luster-inner">
+    <div class="sec-tag reveal">The third firing</div>
+    <h2 class="sec-h2 reveal">Metallic <em>Lustres</em></h2>
+    <div class="sec-rule reveal"></div>
+    <p class="sec-lead reveal">Lustres are solutions of precious metal salts dissolved in an organic medium. When fired at low temperature, the organic carrier burns away — leaving a microscopically thin layer of pure metal fused to the glaze surface.</p>
+
+    <div class="luster-grid reveal">
+      <div class="luster-swatch lus-gold">Gold</div>
+      <div class="luster-swatch lus-silver">Silver</div>
+      <div class="luster-swatch lus-plat">Platinum</div>
+      <div class="luster-swatch lus-pearl">Pearl</div>
+      <div class="luster-swatch lus-copper">Copper</div>
+    </div>
+
+    <div class="luster-info-grid">
+      <div class="luster-info-card reveal reveal-delay-1">
+        <h4>Application rules</h4>
+        <ul>
+          <li>Clean piece first with turpentine to remove all dust and grease</li>
+          <li>Use a dedicated fine soft brush — never the same brush as glazes</li>
+          <li>Apply in one single, very thin layer — thick application looks matte or bubbled</li>
+          <li>Work in a well-ventilated area — fumes are harmful</li>
+          <li>Wear nitrile gloves throughout — luster is toxic on skin</li>
+        </ul>
+      </div>
+      <div class="luster-info-card reveal reveal-delay-2">
+        <h4>What to know about luster pieces</h4>
+        <ul>
+          <li>Never put luster pieces in the dishwasher — the finish will wear away</li>
+          <li>Not suitable for surfaces in direct contact with food or drinks</li>
+          <li>Ideal for decorative pieces and accent details</li>
+          <li>More expensive than regular glazes — contain actual precious metals</li>
+          <li>Gold luster comes in yellow, pink, and green tones</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TIPS ════════ -->
+<div class="chapter-divider reveal" id="tips">
+  <div class="ch-num">5</div>
+  <div class="ch-content">
+    <h2 class="ch-title">Tips &amp; <em>Error Prevention</em></h2>
+    <p class="ch-sub">The mistakes that break pieces — and how to avoid them from day one.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="tips-grid">
+      <div class="tip-card critical reveal reveal-delay-1">
+        <span class="tip-icon">⚠️</span>
+        <h3>Never glaze the base</h3>
+        <p>Leave at least 1–2cm unglazed at the bottom. Before loading, wipe any drips with a damp sponge. Glaze on the base melts in the kiln and permanently fuses your piece to the shelf — destroying both.</p>
+      </div>
+      <div class="tip-card reveal reveal-delay-2">
+        <span class="tip-icon">📋</span>
+        <h3>Document everything</h3>
+        <p>Keep a firing journal: clay brand, glaze names, number of coats, firing temperature, results. Ceramics involves so many variables that memory alone isn't enough. Reproducibility requires notes.</p>
+      </div>
+      <div class="tip-card reveal reveal-delay-3">
+        <span class="tip-icon">🧪</span>
+        <h3>Test tiles first</h3>
+        <p>Before using any new glaze on an important piece, fire a small test tile of the same clay at the same temperature. Glaze colors change dramatically and unpredictably in the kiln.</p>
+      </div>
+      <div class="tip-card reveal reveal-delay-4">
+        <span class="tip-icon">🧤</span>
+        <h3>Clean pieces before glazing</h3>
+        <p>Bisque dust and hand oils prevent glaze from adhering evenly. Wipe pieces clean and wear gloves when handling bisque pieces ready for glazing. A dirty surface = glaze that flakes off after firing.</p>
+      </div>
+      <div class="tip-card reveal reveal-delay-5">
+        <span class="tip-icon">⏳</span>
+        <h3>Never rush drying</h3>
+        <p>No hair dryers, no direct sunlight, no heat guns. Rapid uneven drying causes stress cracks and trapped moisture. Cover loosely with plastic, be patient. The kiln will tell you if you weren't.</p>
+      </div>
+      <div class="tip-card reveal">
+        <span class="tip-icon">✨</span>
+        <h3>Embrace surprises</h3>
+        <p>Colors shift, effects appear that you didn't plan, imperfections become character. The kiln is a collaborator, not just a tool. Some of the best ceramic work in history came from happy accidents.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ GLOSSARY ════════ -->
+<section class="section" style="background: var(--bg2);">
+  <div class="section-inner">
+    <div class="sec-tag reveal">Quick reference</div>
+    <h2 class="sec-h2 reveal">The <em>Glossary</em></h2>
+    <div class="sec-rule reveal"></div>
+    <div class="gloss-grid reveal">
+      <dl class="gloss-item">
+        <dt>Bisque</dt>
+        <dd>First-fired clay — porous, hard, unglazed. Ready to receive glaze.</dd>
+      </dl>
+      <dl class="gloss-item">
+        <dt>Glaze</dt>
+        <dd>A vitreous (glass-forming) layer applied to bisque. Waterproofs and decorates.</dd>
+      </dl>
+      <dl class="gloss-item">
+        <dt>Underglaze</dt>
+        <dd>Color applied before the clear glaze — works like paint, stays permanent after firing.</dd>
+      </dl>
+      <dl class="gloss-item">
+        <dt>Luster</dt>
+        <dd>Precious metal salt solution applied over fired glaze. Creates metallic effects in third firing.</dd>
+      </dl>
+      <dl class="gloss-item">
+        <dt>Greenware</dt>
+        <dd>Unfired, air-dried clay piece — fragile, can still absorb water, cannot be fixed once broken.</dd>
+      </dl>
+      <dl class="gloss-item">
+        <dt>Vitrify</dt>
+        <dd>To turn to glass through heat. Stoneware and porcelain vitrify fully — becoming non-porous without glaze.</dd>
+      </dl>
+      <dl class="gloss-item">
+        <dt>Sgraffito</dt>
+        <dd>Decoration technique: apply underglaze, let dry, then scratch a design through to reveal the clay beneath.</dd>
+      </dl>
+      <dl class="gloss-item">
+        <dt>Quartz inversion</dt>
+        <dd>The irreversible chemical change at ~573°C that permanently converts clay into ceramic.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ CLOSING ════════ -->
+<div class="closing">
+  <div class="closing-glow"></div>
+  <div class="closing-inner reveal">
+    <h2>Welcome to the<br><em>ancient tradition</em></h2>
+    <p>Ceramics is one of humanity's oldest crafts — 20,000 years of hands shaping clay, fire transforming it, and makers finding their voice in the process. You've just entered that lineage. Experiment, learn, document, and above all — enjoy the surprises the kiln gives you.</p>
+    <div class="closing-brand">@serenacreando · Introduction to Ceramics</div>
+  </div>
+</div>
+
+<footer>
+  <span class="f-brand">@serenacreando</span>
+  <span class="f-note">Introduction to Ceramics · Complementary Course Material</span>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const scrollTop = doc.scrollTop || document.body.scrollTop;
+  const scrollHeight = doc.scrollHeight - doc.clientHeight;
+  const pct = (scrollTop / scrollHeight) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
